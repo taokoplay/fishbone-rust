@@ -1,0 +1,26 @@
+[package]
+name = "fishbone-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "fishbone"
+path = "src/main.rs"
+
+[dependencies]
+gpui-kit = "1.1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+fishbone-core = { path = "../fishbone-core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+
+[features]
+driver = ["gpui-kit/driver"]
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-foundation = { version = "0.3.2", features = ["NSGeometry", "NSString"] }
+raw-window-handle = "0.6"
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = ["CGColor"] }
